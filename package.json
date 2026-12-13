@@ -1,0 +1,47 @@
+{
+  "name": "nocturne-event-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NOCTURNE — Production Event Ticket Booking Platform",
+  "packageManager": "pnpm@10.28.1",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @nocturne/api --filter @nocturne/web dev",
+    "dev:api": "pnpm --filter @nocturne/api dev",
+    "dev:web": "pnpm --filter @nocturne/web dev",
+    "build": "pnpm -r --workspace-concurrency=1 build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm --filter @nocturne/shared test && pnpm --filter @nocturne/api test && pnpm --filter @nocturne/web test",
+    "test:api": "pnpm --filter @nocturne/api test",
+    "test:web": "pnpm --filter @nocturne/web test",
+    "test:e2e": "pnpm --filter @nocturne/web test:e2e",
+    "db:migrate": "pnpm --filter @nocturne/api db:migrate",
+    "db:seed": "pnpm --filter @nocturne/api db:seed"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "eslint": "^9.21.0",
+    "eslint-config-prettier": "^10.0.1",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^16.0.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.1"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "bcrypt",
+      "esbuild",
+      "prisma"
+    ]
+  }
+}
