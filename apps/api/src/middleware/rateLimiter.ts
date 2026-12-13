@@ -1,5 +1,5 @@
 import rateLimit from "express-rate-limit";
-import { API_ERROR_CODES } from "@nocturne/shared";
+import { API_ERROR_CODES } from "@gathr/shared";
 import { env } from "../config/env.js";
 
 export function createAuthRateLimiter(maxOverride?: number) {

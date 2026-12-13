@@ -1,5 +1,5 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
-import type { ApiErrorResponse, ApiSuccessResponse, AuthTokenPayloadDto } from "@nocturne/shared";
+import type { ApiErrorResponse, ApiSuccessResponse, AuthTokenPayloadDto } from "@gathr/shared";
 import { useAuthStore } from "@/stores/authStore";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "/api";
@@ -83,7 +83,7 @@ apiClient.interceptors.response.use(
     const message =
       error.response?.data?.message ??
       (error.code === "ERR_NETWORK"
-        ? "Cannot reach the NOCTURNE server. Please check your connection."
+        ? "Cannot reach the GATHR server. Please check your connection."
         : "An unexpected error occurred");
     const status = error.response?.status ?? 500;
     const code = error.response?.data?.error?.code ?? "INTERNAL_ERROR";

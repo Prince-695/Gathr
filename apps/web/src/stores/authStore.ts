@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { AuthUserDto } from "@nocturne/shared";
+import type { AuthUserDto } from "@gathr/shared";
 
 interface AuthState {
   user: AuthUserDto | null;

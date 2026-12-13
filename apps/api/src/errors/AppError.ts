@@ -1,4 +1,4 @@
-import { API_ERROR_CODES, type ApiErrorCode, type ApiErrorDetail } from "@nocturne/shared";
+import { API_ERROR_CODES, type ApiErrorCode, type ApiErrorDetail } from "@gathr/shared";
 
 export class AppError extends Error {
   public readonly statusCode: number;

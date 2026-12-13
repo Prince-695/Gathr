@@ -1,22 +1,22 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: nocturne-postgres
+    container_name: gathr-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-nocturne}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nocturne_dev_pass}
-      POSTGRES_DB: ${POSTGRES_DB:-nocturne_dev}
+      POSTGRES_USER: ${POSTGRES_USER:-gathr}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gathr_dev_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-gathr_dev}
     ports:
       - "5432:5432"
     volumes:
-      - nocturne_pg_data:/var/lib/postgresql/data
+      - gathr_pg_data:/var/lib/postgresql/data
       - ./scripts/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U nocturne -d nocturne_dev"]
+      test: ["CMD-SHELL", "pg_isready -U gathr -d gathr_dev"]
       interval: 5s
       timeout: 5s
       retries: 10
 
 volumes:
-  nocturne_pg_data:
+  gathr_pg_data:

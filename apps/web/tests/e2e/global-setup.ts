@@ -28,10 +28,10 @@ export default async function globalSetup() {
 
   const testDbUrl =
     process.env.TEST_DATABASE_URL ??
-    "postgresql://nocturne:nocturne_dev_pass@localhost:5432/nocturne_test?schema=public";
+    "postgresql://gathr:gathr_dev_pass@localhost:5432/gathr_test?schema=public";
 
   execSync(
-    'pnpm --filter @nocturne/api exec prisma db execute --stdin --schema prisma/schema.prisma <<\'SQL\'\nTRUNCATE TABLE "bookings", "refresh_tokens", "events", "users" RESTART IDENTITY CASCADE;\nSQL',
+    'pnpm --filter @gathr/api exec prisma db execute --stdin --schema prisma/schema.prisma <<\'SQL\'\nTRUNCATE TABLE "bookings", "refresh_tokens", "events", "users" RESTART IDENTITY CASCADE;\nSQL',
     {
       cwd: rootDir,
       stdio: "inherit",
@@ -39,7 +39,7 @@ export default async function globalSetup() {
     },
   );
 
-  execSync("pnpm --filter @nocturne/api db:seed", {
+  execSync("pnpm --filter @gathr/api db:seed", {
     cwd: rootDir,
     stdio: "inherit",
     env: { ...process.env, DATABASE_URL: testDbUrl, BCRYPT_SALT_ROUNDS: "4" },

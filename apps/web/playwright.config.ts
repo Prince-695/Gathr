@@ -30,7 +30,7 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: "pnpm --filter @nocturne/api exec tsx src/server.ts",
+      command: "pnpm --filter @gathr/api exec tsx src/server.ts",
       cwd: path.resolve(currentDir, "../.."),
       url: "http://localhost:4001/api/health",
       reuseExistingServer: false,
@@ -43,7 +43,7 @@ export default defineConfig({
       },
     },
     {
-      command: "pnpm --filter @nocturne/web exec vite --port 5174",
+      command: "pnpm --filter @gathr/web exec vite --port 5174",
       cwd: path.resolve(currentDir, "../.."),
       url: "http://localhost:5174",
       reuseExistingServer: false,

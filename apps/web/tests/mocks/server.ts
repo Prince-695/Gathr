@@ -1,11 +1,11 @@
 import { HttpResponse, http } from "msw";
 import { setupServer } from "msw/node";
-import type { AdminOverviewDto, BookingDto, EventDto } from "@nocturne/shared";
+import type { AdminOverviewDto, BookingDto, EventDto } from "@gathr/shared";
 
 export const mockEvents: EventDto[] = [
   {
     id: "22222222-2222-4222-8222-222222222222",
-    eventCode: "NOC-SYMPH-01",
+    eventCode: "GTR-SYMPH-01",
     name: "Klangwerk Live",
     description: "Spatial audio performance in Berlin.",
     venue: "Kraftwerk Berlin",
@@ -21,7 +21,7 @@ export const mockEvents: EventDto[] = [
   },
   {
     id: "33333333-3333-4333-8333-333333333333",
-    eventCode: "NOC-CONF-02",
+    eventCode: "GTR-CONF-02",
     name: "Systems After Dark",
     description: "Distributed engineering conference.",
     venue: "Barbican London",
@@ -40,7 +40,7 @@ export const mockEvents: EventDto[] = [
 export const mockBookings: BookingDto[] = [
   {
     id: "44444444-4444-4444-8444-444444444444",
-    bookingReference: "NOC-TEST8899",
+    bookingReference: "GTR-TEST8899",
     userId: "11111111-1111-4111-8111-111111111111",
     eventId: mockEvents[0]!.id,
     tickets: 2,
@@ -186,7 +186,7 @@ export const handlers = [
           booking: {
             ...mockBookings[0]!,
             id: "55555555-5555-4555-8555-555555555555",
-            bookingReference: "NOC-NEW1234",
+            bookingReference: "GTR-NEW1234",
             tickets: body.tickets,
             totalPrice: total,
           },

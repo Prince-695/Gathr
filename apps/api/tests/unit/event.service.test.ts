@@ -6,8 +6,8 @@ import { ConflictError, NotFoundError, ValidationError } from "../../src/errors/
 function makeEvent(overrides: Record<string, unknown> = {}) {
   return {
     id: "22222222-2222-4222-8222-222222222222",
-    eventCode: "NOC-SYMPHONY-01",
-    name: "Nocturne Symphony",
+    eventCode: "GTR-SYMPHONY-01",
+    name: "Gathr Symphony",
     description: "An editorial electronic and orchestral showcase.",
     venue: "Kraftwerk Berlin",
     category: "Concert",
@@ -47,8 +47,8 @@ describe("EventService (unit)", () => {
     eventRepo.create.mockImplementation(async (data) => makeEvent({ ...data, availableSeats: data.totalSeats }));
 
     const created = await eventService.createEvent({
-      eventCode: "NOC-SYMPHONY-01",
-      name: "Nocturne Symphony",
+      eventCode: "GTR-SYMPHONY-01",
+      name: "Gathr Symphony",
       description: "An editorial electronic and orchestral showcase.",
       venue: "Kraftwerk Berlin",
       category: "Concert",
@@ -68,7 +68,7 @@ describe("EventService (unit)", () => {
 
     await expect(
       eventService.createEvent({
-        eventCode: "NOC-SYMPHONY-01",
+        eventCode: "GTR-SYMPHONY-01",
         name: "Duplicate",
         description: "Duplicate description for event.",
         venue: "Berlin",

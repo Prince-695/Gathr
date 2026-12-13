@@ -13,11 +13,11 @@ describe("Events API (integration)", () => {
   });
 
   it("enforces admin RBAC and prevents duplicate event codes", async () => {
-    const regularUser = await createAndLoginUser({ email: "user@nocturne.events", role: "USER" });
-    const admin = await createAndLoginUser({ email: "admin@nocturne.events", role: "ADMIN" });
+    const regularUser = await createAndLoginUser({ email: "user@gathr.events", role: "USER" });
+    const admin = await createAndLoginUser({ email: "admin@gathr.events", role: "ADMIN" });
 
     const payload = {
-      eventCode: "NOC-TEST-01",
+      eventCode: "GTR-TEST-01",
       name: "Midnight Resonance",
       description: "Live modular electronics in a subterranean vault.",
       venue: "Tresor Berlin",
@@ -49,12 +49,12 @@ describe("Events API (integration)", () => {
   });
 
   it("lists only upcoming events by default and supports multi-criteria search", async () => {
-    const admin = await createAndLoginUser({ email: "admin@nocturne.events", role: "ADMIN" });
+    const admin = await createAndLoginUser({ email: "admin@gathr.events", role: "ADMIN" });
 
     // Create a past event directly in DB to verify default upcoming filter
     await prisma.event.create({
       data: {
-        eventCode: "NOC-PAST-01",
+        eventCode: "GTR-PAST-01",
         name: "Archived Gala",
         description: "Already happened in the past.",
         venue: "Old Hall",
@@ -71,7 +71,7 @@ describe("Events API (integration)", () => {
       .post("/api/events")
       .set("Authorization", `Bearer ${admin.accessToken}`)
       .send({
-        eventCode: "NOC-CONF-01",
+        eventCode: "GTR-CONF-01",
         name: "Architecture Summit",
         description: "Systems architecture conference in London.",
         venue: "Barbican London",
@@ -86,7 +86,7 @@ describe("Events API (integration)", () => {
       .post("/api/events")
       .set("Authorization", `Bearer ${admin.accessToken}`)
       .send({
-        eventCode: "NOC-CONC-01",
+        eventCode: "GTR-CONC-01",
         name: "Ambient Echoes",
         description: "Late night ambient concert in Berlin.",
         venue: "Kraftwerk Berlin",
@@ -105,21 +105,21 @@ describe("Events API (integration)", () => {
     const searchByCat = await request(app).get("/api/events/search?category=Concert&maxPrice=60");
     expect(searchByCat.status).toBe(200);
     expect(searchByCat.body.data.events).toHaveLength(1);
-    expect(searchByCat.body.data.events[0].eventCode).toBe("NOC-CONC-01");
+    expect(searchByCat.body.data.events[0].eventCode).toBe("GTR-CONC-01");
 
     const invalidPriceRange = await request(app).get("/api/events/search?minPrice=300&maxPrice=100");
     expect(invalidPriceRange.status).toBe(400);
   });
 
   it("allows adding seats, rejects capacity reduction below booked seats, and protects booked events from deletion", async () => {
-    const admin = await createAndLoginUser({ email: "admin@nocturne.events", role: "ADMIN" });
-    const buyer = await createAndLoginUser({ email: "buyer@nocturne.events", role: "USER" });
+    const admin = await createAndLoginUser({ email: "admin@gathr.events", role: "ADMIN" });
+    const buyer = await createAndLoginUser({ email: "buyer@gathr.events", role: "USER" });
 
     const createRes = await request(app)
       .post("/api/events")
       .set("Authorization", `Bearer ${admin.accessToken}`)
       .send({
-        eventCode: "NOC-CAP-01",
+        eventCode: "GTR-CAP-01",
         name: "Chamber Futures",
         description: "Intimate chamber ensemble performance.",
         venue: "Elbphilharmonie",
@@ -165,7 +165,7 @@ describe("Events API (integration)", () => {
       .post("/api/events")
       .set("Authorization", `Bearer ${admin.accessToken}`)
       .send({
-        eventCode: "NOC-ELIGIBLE-01",
+        eventCode: "GTR-ELIGIBLE-01",
         name: "Eligible For Deletion",
         description: "Event with zero bookings that can be deleted.",
         venue: "Studio X",

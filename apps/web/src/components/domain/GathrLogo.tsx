@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-export function NocturneLogo({
+export function GathrLogo({
   className,
   showSubtext = false,
 }: {
@@ -19,18 +19,18 @@ export function NocturneLogo({
           className="text-[#C6F36A]"
         >
           <path
-            d="M4 19V5L13.5 16.5V5"
+            d="M19.5 8.5A8 8 0 1 0 20 13h-7"
             stroke="currentColor"
             strokeWidth="2.2"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <circle cx="19" cy="17" r="2.5" fill="currentColor" />
+          <circle cx="19" cy="17.5" r="2.2" fill="currentColor" />
         </svg>
       </div>
       <div className="flex flex-col leading-none">
         <span className="font-display text-base font-bold tracking-[0.18em] text-[#F5F3EE]">
-          NOCTURNE
+          GATHR
         </span>
         {showSubtext && (
           <span className="mt-0.5 text-[10px] uppercase tracking-[0.2em] text-[#697181]">

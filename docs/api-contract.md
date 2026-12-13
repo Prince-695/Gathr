@@ -1,4 +1,4 @@
-# NOCTURNE REST API Contract
+# GATHR REST API Contract
 
 Base URL: `http://localhost:4000/api`  
 Interactive OpenAPI / Swagger Docs: `GET /api/docs` (JSON spec at `GET /api/docs.json`)

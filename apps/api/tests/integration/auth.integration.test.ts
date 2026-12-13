@@ -15,7 +15,7 @@ describe("Auth API (integration)", () => {
   it("registers, logs in, refreshes with rotation, accesses /me, and logs out", async () => {
     const registerRes = await request(app).post("/api/auth/register").send({
       name: "Elena Vance",
-      email: "elena@nocturne.events",
+      email: "elena@gathr.events",
       password: "Password123",
       role: "ADMIN", // should never elevate role
     });
@@ -31,7 +31,7 @@ describe("Auth API (integration)", () => {
     // Duplicate email rejected
     const dupRes = await request(app).post("/api/auth/register").send({
       name: "Elena Clone",
-      email: "elena@nocturne.events",
+      email: "elena@gathr.events",
       password: "Password123",
     });
     expect(dupRes.status).toBe(409);
@@ -44,7 +44,7 @@ describe("Auth API (integration)", () => {
       .get("/api/auth/me")
       .set("Authorization", `Bearer ${registerRes.body.data.accessToken}`);
     expect(meRes.status).toBe(200);
-    expect(meRes.body.data.user.email).toBe("elena@nocturne.events");
+    expect(meRes.body.data.user.email).toBe("elena@gathr.events");
 
     // Refresh rotates token
     const refreshRes = await request(app)
@@ -75,12 +75,12 @@ describe("Auth API (integration)", () => {
   it("rejects login with wrong credentials", async () => {
     await request(app).post("/api/auth/register").send({
       name: "Marcus",
-      email: "marcus@nocturne.events",
+      email: "marcus@gathr.events",
       password: "Password123",
     });
 
     const badRes = await request(app).post("/api/auth/login").send({
-      email: "marcus@nocturne.events",
+      email: "marcus@gathr.events",
       password: "WrongPassword1",
     });
     expect(badRes.status).toBe(401);

@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import { Prisma } from "@prisma/client";
 import { ZodError } from "zod";
-import { API_ERROR_CODES, type ApiErrorResponse } from "@nocturne/shared";
+import { API_ERROR_CODES, type ApiErrorResponse } from "@gathr/shared";
 import { AppError } from "../errors/AppError.js";
 import { logger } from "../config/logger.js";
 

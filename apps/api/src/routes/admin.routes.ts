@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { listBookingsQuerySchema } from "@nocturne/shared";
+import { listBookingsQuerySchema } from "@gathr/shared";
 import { AdminController } from "../controllers/admin.controller.js";
 import { authenticate, requireRole } from "../middleware/auth.js";
 import { validateRequest } from "../middleware/validateRequest.js";

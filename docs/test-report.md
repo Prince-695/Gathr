@@ -1,15 +1,15 @@
-# NOCTURNE Test & Coverage Report
+# GATHR Test & Coverage Report
 
-All suites below were executed against isolated test environments (`nocturne_test` PostgreSQL 16 database for API integration and Playwright E2E; MSW for frontend component integration).
+All suites below were executed against isolated test environments (`gathr_test` PostgreSQL 16 database for API integration and Playwright E2E; MSW for frontend component integration).
 
 ## Summary
 
 | Suite | Runner | Files | Tests | Status | Statement Coverage |
 | --- | --- | --- | --- | --- | --- |
-| `@nocturne/shared` | Vitest | 1 | 4 | Passed | — |
-| `@nocturne/api` (Unit + Integration) | Vitest + Supertest | 7 | 33 | Passed | 85.29% (Lines 85.29%, Funcs 92.70%, Branch 74.29%) |
-| `@nocturne/web` (Unit + Component) | Vitest + RTL + MSW | 3 | 7 | Passed | 67.14% (Lines 67.14%, Funcs 49.23%, Branch 66.14%) |
-| `@nocturne/web` (Full-Stack E2E) | Playwright (Chromium) | 1 | 2 | Passed | Covered end-to-end against live API + PostgreSQL |
+| `@gathr/shared` | Vitest | 1 | 4 | Passed | — |
+| `@gathr/api` (Unit + Integration) | Vitest + Supertest | 7 | 33 | Passed | 85.29% (Lines 85.29%, Funcs 92.70%, Branch 74.29%) |
+| `@gathr/web` (Unit + Component) | Vitest + RTL + MSW | 3 | 7 | Passed | 67.14% (Lines 67.14%, Funcs 49.23%, Branch 66.14%) |
+| `@gathr/web` (Full-Stack E2E) | Playwright (Chromium) | 1 | 2 | Passed | Covered end-to-end against live API + PostgreSQL |
 
 ## Verified Critical Scenarios
 

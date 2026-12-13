@@ -6,7 +6,7 @@ import {
   type CreateBookingInput,
   type ListBookingsQuery,
   type PaginationMeta,
-} from "@nocturne/shared";
+} from "@gathr/shared";
 import { ConflictError, ForbiddenError, NotFoundError } from "../errors/AppError.js";
 import {
   BookingRepository,

@@ -3,8 +3,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Eye, EyeOff, Lock } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { loginSchema, type LoginInput } from "@nocturne/shared";
-import { NocturneLogo } from "@/components/domain";
+import { loginSchema, type LoginInput } from "@gathr/shared";
+import { GathrLogo } from "@/components/domain";
 import { Button, Input, Label } from "@/components/ui";
 import { useLoginMutation } from "@/hooks/useAuth";
 import { getErrorMessage } from "@/services/apiClient";
@@ -43,7 +43,7 @@ export function LoginPage() {
     <div className="flex min-h-[calc(100vh-144px)] items-center justify-center px-4 py-12">
       <div className="w-full max-w-md rounded-2xl border border-white/[0.1] bg-[#121722] p-8 shadow-[0_24px_64px_-16px_rgba(0,0,0,0.85)]">
         <div className="mb-6">
-          <NocturneLogo />
+          <GathrLogo />
           <h1 className="mt-6 font-display text-2xl font-bold text-[#F5F3EE]">Welcome back</h1>
           <p className="mt-1 text-sm text-[#A1A7B4]">
             Sign in to reserve seats and manage your bookings.
@@ -68,7 +68,7 @@ export function LoginPage() {
               id="login-email"
               type="email"
               autoComplete="email"
-              placeholder="elena@nocturne.events"
+              placeholder="elena@gathr.events"
               error={errors.email?.message}
               {...register("email")}
             />
@@ -112,7 +112,7 @@ export function LoginPage() {
         </form>
 
         <p className="mt-6 text-center text-xs text-[#A1A7B4]">
-          New to NOCTURNE?{" "}
+          New to GATHR?{" "}
           <Link to="/register" className="font-semibold text-[#C6F36A] hover:underline">
             Create an account
           </Link>

@@ -8,7 +8,7 @@ import {
   type CreateEventInput,
   type EventCategory,
   type EventDto,
-} from "@nocturne/shared";
+} from "@gathr/shared";
 import {
   Button,
   DatePicker,
@@ -136,7 +136,7 @@ export function AdminEventFormDialog({
               </Label>
               <Input
                 id="evt-code"
-                placeholder="NOC-BERLIN-99"
+                placeholder="GTR-BERLIN-99"
                 error={errors.eventCode?.message}
                 {...register("eventCode")}
               />
@@ -179,7 +179,7 @@ export function AdminEventFormDialog({
             </Label>
             <Input
               id="evt-name"
-              placeholder="Nocturne Electronic Showcase"
+              placeholder="Gathr Electronic Showcase"
               error={errors.name?.message}
               {...register("name")}
             />

@@ -7,7 +7,7 @@ import {
   type AuthUserDto,
   type LoginInput,
   type RegisterInput,
-} from "@nocturne/shared";
+} from "@gathr/shared";
 import { env } from "../config/env.js";
 import { ConflictError, NotFoundError, UnauthorizedError } from "../errors/AppError.js";
 import { RefreshTokenRepository } from "../repositories/refreshToken.repository.js";

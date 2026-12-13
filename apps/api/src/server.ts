@@ -6,11 +6,11 @@ import { prisma } from "./config/prisma.js";
 const app = createApp();
 
 const server = app.listen(env.PORT, () => {
-  logger.info({ port: env.PORT, env: env.NODE_ENV }, "NOCTURNE API server started");
+  logger.info({ port: env.PORT, env: env.NODE_ENV }, "GATHR API server started");
 });
 
 async function shutdown(signal: string) {
-  logger.info({ signal }, "Shutting down NOCTURNE API server");
+  logger.info({ signal }, "Shutting down GATHR API server");
   server.close(async () => {
     await prisma.$disconnect();
     process.exit(0);

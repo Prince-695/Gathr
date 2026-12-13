@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, CalendarDays, MapPin, Ticket } from "lucide-react";
 import { Link } from "react-router-dom";
-import type { EventDto } from "@nocturne/shared";
+import type { EventDto } from "@gathr/shared";
 import { Badge } from "@/components/ui";
 import { formatCurrency, formatEventDate, formatEventTime } from "@/lib/utils";
 import { EventPoster } from "./EventPoster";

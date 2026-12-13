@@ -19,7 +19,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import type { BookingDto, CreateEventInput, EventDto } from "@nocturne/shared";
+import type { BookingDto, CreateEventInput, EventDto } from "@gathr/shared";
 import {
   ConfirmationDialog,
   DataTable,

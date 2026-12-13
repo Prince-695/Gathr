@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import type { BookingDto } from "@nocturne/shared";
+import type { BookingDto } from "@gathr/shared";
 import {
   BookingCard,
   ConfirmationDialog,

@@ -10,7 +10,7 @@ const router = Router();
 
 router.get("/health", async (_req, res) => {
   await prisma.$queryRaw`SELECT 1`;
-  sendSuccess(res, 200, "NOCTURNE API is healthy", {
+  sendSuccess(res, 200, "GATHR API is healthy", {
     status: "ok",
     timestamp: new Date().toISOString(),
   });

@@ -8,7 +8,7 @@ import {
   type PaginationMeta,
   type SearchEventsQuery,
   type UpdateEventInput,
-} from "@nocturne/shared";
+} from "@gathr/shared";
 import { ConflictError, NotFoundError, ValidationError } from "../errors/AppError.js";
 import { EventRepository } from "../repositories/event.repository.js";
 import { buildPaginationMeta } from "../utils/response.js";

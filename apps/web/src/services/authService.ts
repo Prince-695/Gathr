@@ -4,7 +4,7 @@ import type {
   AuthUserDto,
   LoginInput,
   RegisterInput,
-} from "@nocturne/shared";
+} from "@gathr/shared";
 import { apiClient } from "./apiClient";
 
 export const authService = {

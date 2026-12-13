@@ -5,7 +5,7 @@ import type {
   EventDto,
   PaginationMeta,
   UpdateEventInput,
-} from "@nocturne/shared";
+} from "@gathr/shared";
 import { apiClient } from "./apiClient";
 
 export interface EventListParams {

@@ -48,7 +48,7 @@ describe("Events Discovery & Booking UI", () => {
       user: {
         id: "11111111-1111-4111-8111-111111111111",
         name: "Elena Vance",
-        email: "elena@nocturne.events",
+        email: "elena@gathr.events",
         role: "USER",
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
@@ -75,7 +75,7 @@ describe("Events Discovery & Booking UI", () => {
 
     await user.click(screen.getByRole("button", { name: /confirm 3 tickets/i }));
 
-    expect(await screen.findByText(/reservation confirmed — noc-new1234/i)).toBeInTheDocument();
+    expect(await screen.findByText(/reservation confirmed — gtr-new1234/i)).toBeInTheDocument();
   });
 
   it("disables booking button for sold-out events", async () => {
@@ -83,7 +83,7 @@ describe("Events Discovery & Booking UI", () => {
       user: {
         id: "11111111-1111-4111-8111-111111111111",
         name: "Elena Vance",
-        email: "elena@nocturne.events",
+        email: "elena@gathr.events",
         role: "USER",
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),

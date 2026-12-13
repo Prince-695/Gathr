@@ -6,7 +6,7 @@ import { ConflictError, ForbiddenError, NotFoundError } from "../../src/errors/A
 function makeFutureEvent(overrides: Record<string, unknown> = {}) {
   return {
     id: "22222222-2222-4222-8222-222222222222",
-    eventCode: "NOC-OPERA-01",
+    eventCode: "GTR-OPERA-01",
     name: "Midnight Opera",
     description: "Late night avant-garde opera.",
     venue: "Barbican Hall",
@@ -98,7 +98,7 @@ describe("BookingService (unit)", () => {
     const futureEvent = makeFutureEvent({ availableSeats: 8 });
     const existing = {
       id: "b1",
-      bookingReference: "NOC-1234",
+      bookingReference: "GTR-1234",
       userId: "owner-user-id",
       eventId: futureEvent.id,
       tickets: 2,
@@ -131,7 +131,7 @@ describe("BookingService (unit)", () => {
     bookingRepo.cancelBookingTransaction.mockImplementation(async (_bookingId, validate) =>
       validate({
         id: "b1",
-        bookingReference: "NOC-1234",
+        bookingReference: "GTR-1234",
         userId: "owner-user-id",
         eventId: futureEvent.id,
         tickets: 2,
@@ -155,7 +155,7 @@ describe("BookingService (unit)", () => {
     bookingRepo.cancelBookingTransaction.mockImplementation(async (_bookingId, validate) =>
       validate({
         id: "b1",
-        bookingReference: "NOC-1234",
+        bookingReference: "GTR-1234",
         userId: "owner-user-id",
         eventId: futureEvent.id,
         tickets: 2,
@@ -179,7 +179,7 @@ describe("BookingService (unit)", () => {
     bookingRepo.cancelBookingTransaction.mockImplementation(async (_bookingId, validate) =>
       validate({
         id: "b1",
-        bookingReference: "NOC-1234",
+        bookingReference: "GTR-1234",
         userId: "owner-user-id",
         eventId: pastEvent.id,
         tickets: 2,

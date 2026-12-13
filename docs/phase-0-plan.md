@@ -30,8 +30,8 @@
 ## 2. Architecture Proposal
 
 ### Monorepo Layout (`pnpm` workspaces)
-- `packages/shared`: `@nocturne/shared` — shared Zod schemas, TypeScript contracts, category/role/status enums, and pagination/API envelope types consumed by both `api` and `web`.
-- `apps/api`: `@nocturne/api` — layered Express 5 / Node 24 TypeScript API:
+- `packages/shared`: `@gathr/shared` — shared Zod schemas, TypeScript contracts, category/role/status enums, and pagination/API envelope types consumed by both `api` and `web`.
+- `apps/api`: `@gathr/api` — layered Express 5 / Node 24 TypeScript API:
   - `config/`: env validation (Zod), logger (Pino), Swagger/OpenAPI spec.
   - `errors/`: typed `AppError` hierarchy (`ValidationError`, `UnauthorizedError`, `ForbiddenError`, `NotFoundError`, `ConflictError`).
   - `middleware/`: `authenticate`, `requireRole`, `validateRequest`, `rateLimiter`, `errorHandler`, `requestLogger`.
@@ -39,8 +39,8 @@
   - `services/`: pure business logic (`auth.service`, `event.service`, `booking.service`, `admin.service`).
   - `controllers/`: thin HTTP adapters mapping requests/cookies to services and returning the canonical response envelope `{ success, message, data, meta }`.
   - `routes/`: modular Express routers mounted under `/api`.
-- `apps/web`: `@nocturne/web` — React 19 + TypeScript + Vite SPA:
-  - `styles/tokens.css` & `index.css`: Nocturne dark-first design tokens (`#08090D`, `#C6F36A`, `#F5F3EE`) integrated with Tailwind CSS and custom shadcn-style Radix primitives.
+- `apps/web`: `@gathr/web` — React 19 + TypeScript + Vite SPA:
+  - `styles/tokens.css` & `index.css`: Gathr dark-first design tokens (`#08090D`, `#C6F36A`, `#F5F3EE`) integrated with Tailwind CSS and custom shadcn-style Radix primitives.
   - `components/ui/` & `components/domain/`: accessible reusable UI primitives and domain cards (`EventCard`, `BookingCard`, `EventPoster`, `StatCard`, `FilterBar`, `DataTable`, `ConfirmationDialog`, etc.).
   - `services/`: Axios HTTP client with in-memory access token attachment and single-flight `/api/auth/refresh` 401 retry queue.
   - `stores/`: Zustand client-only state (`authSession` ephemeral in-memory access token + user state, UI preferences/drawer state).
@@ -98,7 +98,7 @@ Error envelope:
 
 ---
 
-## 5. Design System Proposal — NOCTURNE
+## 5. Design System Proposal — GATHR
 
 - **Theme**: Dark-first editorial luxury (`#08090D` deep ink, `#0D1017` elevated bg, `#121722` surface, `#191F2B` elevated surface, `rgba(255,255,255,0.09)` hairline borders).
 - **Accent**: Electric lime `#C6F36A` / `#A6E85B` with `#08090D` high-contrast ink foreground; semantic `#38C98B` success, `#F5B94C` warning, `#F16D76` danger, `#79AFFF` info.
@@ -113,7 +113,7 @@ Error envelope:
 2. **Phase 2 — Backend & Database (TDD)**:
    - Write Prisma schema + initial SQL migration (with `CHECK` constraints).
    - Red-Green-Refactor unit tests (Vitest) for `auth.service`, `event.service`, `booking.service`, `admin.service`.
-   - Integration tests (Supertest against isolated `nocturne_test` PostgreSQL DB) covering auth flows, RBAC, CRUD, search/pagination, concurrent `Promise.all` bookings proving zero overselling, cancellation & seat restoration, and error edges.
-3. **Phase 3 — Design System**: Nocturne CSS tokens, typography, Radix-backed UI components, domain components, responsive shell.
+   - Integration tests (Supertest against isolated `gathr_test` PostgreSQL DB) covering auth flows, RBAC, CRUD, search/pagination, concurrent `Promise.all` bookings proving zero overselling, cancellation & seat restoration, and error edges.
+3. **Phase 3 — Design System**: Gathr CSS tokens, typography, Radix-backed UI components, domain components, responsive shell.
 4. **Phase 4 & 5 — Frontend & Integration (TDD)**: Vitest + React Testing Library + MSW tests for auth forms, event search/filters, booking flow, My Bookings cancellation, and Admin controls; real API integration across all 7 screens.
 5. **Phase 6 & 7 — Verification & Delivery**: Playwright E2E user + admin journeys against live stack, coverage & test reports, live browser screenshots in `screenshots/`, architecture & README docs, AI usage & `prompts/` transparency, clean Git history.

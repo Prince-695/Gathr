@@ -1,6 +1,6 @@
 import { CalendarCheck2, LayoutDashboard, LogOut, Menu, ShieldCheck, Ticket } from "lucide-react";
 import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
-import { NocturneLogo } from "@/components/domain";
+import { GathrLogo } from "@/components/domain";
 import {
   Avatar,
   Badge,
@@ -51,7 +51,7 @@ export function MainLayout() {
       <header className="sticky top-0 z-[40] border-b border-white/[0.09] bg-[#08090D]/80 backdrop-blur-xl">
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <Link to="/" className="focus-visible:outline-none">
-            <NocturneLogo />
+            <GathrLogo />
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
@@ -144,7 +144,7 @@ export function MainLayout() {
         <DrawerContent>
           <DrawerTitle className="sr-only">Navigation Menu</DrawerTitle>
           <DrawerDescription className="sr-only">Primary site navigation</DrawerDescription>
-          <NocturneLogo showSubtext />
+          <GathrLogo showSubtext />
           <nav aria-label="Mobile" className="mt-8 flex flex-col gap-1.5">
             {navLinks.map((link) => (
               <NavLink
@@ -214,7 +214,7 @@ export function MainLayout() {
       <footer className="border-t border-white/[0.09] bg-[#0D1017]/80">
         <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
           <div>
-            <NocturneLogo showSubtext />
+            <GathrLogo showSubtext />
             <p className="mt-3 max-w-md text-xs leading-relaxed text-[#697181]">
               Editorial live event discovery and atomic seat reservation engineered with strict
               transactional inventory integrity.
@@ -237,7 +237,7 @@ export function MainLayout() {
               <CalendarCheck2 className="h-3.5 w-3.5" />
               API Reference
             </a>
-            <span className="text-[#697181]">© {new Date().getFullYear()} NOCTURNE</span>
+            <span className="text-[#697181]">© {new Date().getFullYear()} GATHR</span>
           </div>
         </div>
       </footer>

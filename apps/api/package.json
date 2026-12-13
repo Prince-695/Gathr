@@ -1,5 +1,5 @@
 {
-  "name": "@nocturne/api",
+  "name": "@gathr/api",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -18,7 +18,7 @@
     "db:seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
-    "@nocturne/shared": "workspace:*",
+    "@gathr/shared": "workspace:*",
     "@prisma/client": "^6.5.0",
     "bcrypt": "^5.1.1",
     "cookie-parser": "^1.4.7",

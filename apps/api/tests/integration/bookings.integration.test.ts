@@ -13,10 +13,10 @@ describe("Bookings & Concurrency API (integration)", () => {
   });
 
   it("prevents overselling under concurrent booking requests (PostgreSQL row locking)", async () => {
-    const admin = await createAndLoginUser({ email: "admin@nocturne.events", role: "ADMIN" });
+    const admin = await createAndLoginUser({ email: "admin@gathr.events", role: "ADMIN" });
     const users = await Promise.all(
       Array.from({ length: 8 }, (_, idx) =>
-        createAndLoginUser({ email: `concurrent${idx}@nocturne.events`, role: "USER" }),
+        createAndLoginUser({ email: `concurrent${idx}@gathr.events`, role: "USER" }),
       ),
     );
 
@@ -24,7 +24,7 @@ describe("Bookings & Concurrency API (integration)", () => {
       .post("/api/events")
       .set("Authorization", `Bearer ${admin.accessToken}`)
       .send({
-        eventCode: "NOC-RACE-01",
+        eventCode: "GTR-RACE-01",
         name: "Limited Vault Session",
         description: "Ultra-limited capacity session testing atomic row locking.",
         venue: "Vault 9",
@@ -64,15 +64,15 @@ describe("Bookings & Concurrency API (integration)", () => {
   });
 
   it("handles booking price snapshots, cancellation, seat restoration, ownership checks, and admin overview", async () => {
-    const admin = await createAndLoginUser({ email: "admin@nocturne.events", role: "ADMIN" });
-    const alice = await createAndLoginUser({ email: "alice@nocturne.events", role: "USER" });
-    const bob = await createAndLoginUser({ email: "bob@nocturne.events", role: "USER" });
+    const admin = await createAndLoginUser({ email: "admin@gathr.events", role: "ADMIN" });
+    const alice = await createAndLoginUser({ email: "alice@gathr.events", role: "USER" });
+    const bob = await createAndLoginUser({ email: "bob@gathr.events", role: "USER" });
 
     const eventRes = await request(app)
       .post("/api/events")
       .set("Authorization", `Bearer ${admin.accessToken}`)
       .send({
-        eventCode: "NOC-SNAP-01",
+        eventCode: "GTR-SNAP-01",
         name: "Pricing Snapshot Live",
         description: "Tests historical ticket pricing snapshot.",
         venue: "Main Hall",
@@ -149,11 +149,11 @@ describe("Bookings & Concurrency API (integration)", () => {
   });
 
   it("rejects booking and cancellation for events that have already started", async () => {
-    const alice = await createAndLoginUser({ email: "alice2@nocturne.events", role: "USER" });
+    const alice = await createAndLoginUser({ email: "alice2@gathr.events", role: "USER" });
 
     const pastEvent = await prisma.event.create({
       data: {
-        eventCode: "NOC-PAST-BOOK",
+        eventCode: "GTR-PAST-BOOK",
         name: "Past Event",
         description: "Event already started.",
         venue: "Old Venue",
@@ -175,7 +175,7 @@ describe("Bookings & Concurrency API (integration)", () => {
     // Existing booking on a past event cannot be cancelled
     const pastBooking = await prisma.booking.create({
       data: {
-        bookingReference: "NOC-PASTBK",
+        bookingReference: "GTR-PASTBK",
         userId: alice.user.id,
         eventId: pastEvent.id,
         tickets: 2,

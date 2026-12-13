@@ -1,5 +1,5 @@
 import { RotateCcw } from "lucide-react";
-import { EVENT_CATEGORIES, type EventCategory } from "@nocturne/shared";
+import { EVENT_CATEGORIES, type EventCategory } from "@gathr/shared";
 import {
   Button,
   DatePicker,

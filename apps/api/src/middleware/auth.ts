@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
-import type { UserRole } from "@nocturne/shared";
+import type { UserRole } from "@gathr/shared";
 import { env } from "../config/env.js";
 import { ForbiddenError, UnauthorizedError } from "../errors/AppError.js";
 

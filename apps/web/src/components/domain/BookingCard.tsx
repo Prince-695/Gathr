@@ -1,6 +1,6 @@
 import { CalendarDays, MapPin, Ticket } from "lucide-react";
 import { Link } from "react-router-dom";
-import type { BookingDto } from "@nocturne/shared";
+import type { BookingDto } from "@gathr/shared";
 import { Badge, Button } from "@/components/ui";
 import { formatCurrency, formatEventDate, formatEventTime } from "@/lib/utils";
 import { EventPoster } from "./EventPoster";

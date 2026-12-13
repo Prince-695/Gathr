@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Compass, Flame, ShieldCheck, Sparkles, Ticket } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
-import { CORE_EVENT_CATEGORIES } from "@nocturne/shared";
+import { CORE_EVENT_CATEGORIES } from "@gathr/shared";
 import {
   EmptyState,
   ErrorState,
@@ -45,7 +45,7 @@ export function LandingPage() {
   return (
     <div className="pb-20">
       {/* Editorial Hero */}
-      <section className="nocturne-grid-bg relative overflow-hidden border-b border-white/[0.08]">
+      <section className="gathr-grid-bg relative overflow-hidden border-b border-white/[0.08]">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-12 lg:items-center lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 16 }}

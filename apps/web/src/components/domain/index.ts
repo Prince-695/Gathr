@@ -7,5 +7,5 @@ export * from "./EventPoster";
 export * from "./FeedbackStates";
 export * from "./FilterBar";
 export * from "./Headers";
-export * from "./NocturneLogo";
+export * from "./GathrLogo";
 export * from "./StatCard";

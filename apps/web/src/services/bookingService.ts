@@ -3,7 +3,7 @@ import type {
   BookingDto,
   CreateBookingInput,
   PaginationMeta,
-} from "@nocturne/shared";
+} from "@gathr/shared";
 import { apiClient } from "./apiClient";
 
 export const bookingService = {

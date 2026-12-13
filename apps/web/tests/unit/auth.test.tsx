@@ -21,13 +21,13 @@ describe("Authentication forms", () => {
     await user.click(screen.getByRole("button", { name: /sign in/i }));
     expect(await screen.findByText(/valid email address/i)).toBeInTheDocument();
 
-    await user.type(screen.getByLabelText(/email address/i), "elena@nocturne.events");
+    await user.type(screen.getByLabelText(/email address/i), "elena@gathr.events");
     await user.type(screen.getByLabelText(/password/i, { selector: "input" }), "Password123");
     await user.click(screen.getByRole("button", { name: /sign in/i }));
 
     await waitFor(() => {
       expect(screen.getByText("Dashboard Landing")).toBeInTheDocument();
-      expect(useAuthStore.getState().user?.email).toBe("elena@nocturne.events");
+      expect(useAuthStore.getState().user?.email).toBe("elena@gathr.events");
     });
   });
 
@@ -42,7 +42,7 @@ describe("Authentication forms", () => {
     );
 
     await user.type(screen.getByLabelText(/full name/i), "Ada Lovelace");
-    await user.type(screen.getByLabelText(/email address/i), "ada@nocturne.events");
+    await user.type(screen.getByLabelText(/email address/i), "ada@gathr.events");
     await user.type(screen.getByLabelText(/password/i, { selector: "input" }), "weak");
     await user.click(screen.getByRole("button", { name: /create account/i }));
 

@@ -1,6 +1,6 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import type { CreateBookingInput } from "@nocturne/shared";
+import type { CreateBookingInput } from "@gathr/shared";
 import { getErrorMessage } from "@/services/apiClient";
 import { bookingService } from "@/services/bookingService";
 import { queryKeys } from "./queryKeys";

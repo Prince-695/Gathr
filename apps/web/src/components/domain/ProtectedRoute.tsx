@@ -1,5 +1,5 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
-import type { UserRole } from "@nocturne/shared";
+import type { UserRole } from "@gathr/shared";
 import { Skeleton } from "@/components/ui";
 import { useAuthStore } from "@/stores/authStore";
 

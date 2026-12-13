@@ -1,4 +1,4 @@
-import type { UserRole } from "@nocturne/shared";
+import type { UserRole } from "@gathr/shared";
 
 declare global {
   namespace Express {

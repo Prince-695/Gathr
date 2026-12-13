@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { listBookingsQuerySchema } from "@nocturne/shared";
+import { listBookingsQuerySchema } from "@gathr/shared";
 import { BookingController } from "../controllers/booking.controller.js";
 import { authenticate } from "../middleware/auth.js";
 import { uuidParamSchema, validateRequest } from "../middleware/validateRequest.js";

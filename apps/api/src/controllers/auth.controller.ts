@@ -1,12 +1,12 @@
 import type { Request, Response } from "express";
-import type { LoginInput, RegisterInput } from "@nocturne/shared";
+import type { LoginInput, RegisterInput } from "@gathr/shared";
 import { env } from "../config/env.js";
 import { UnauthorizedError } from "../errors/AppError.js";
 import { AuthService } from "../services/auth.service.js";
 import { parseDurationToMs } from "../utils/crypto.js";
 import { sendSuccess } from "../utils/response.js";
 
-const REFRESH_COOKIE_NAME = "nocturne_refresh";
+const REFRESH_COOKIE_NAME = "gathr_refresh";
 
 function setRefreshCookie(res: Response, refreshToken: string): void {
   res.cookie(REFRESH_COOKIE_NAME, refreshToken, {

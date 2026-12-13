@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import type { ListBookingsQuery } from "@nocturne/shared";
+import type { ListBookingsQuery } from "@gathr/shared";
 import { AdminService } from "../services/admin.service.js";
 import { sendSuccess } from "../utils/response.js";
 

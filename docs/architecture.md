@@ -1,12 +1,12 @@
-# NOCTURNE Architecture & Engineering Decisions
+# GATHR Architecture & Engineering Decisions
 
 ## 1. System Overview
 
-NOCTURNE is a full-stack Event Ticket Booking Platform structured as a `pnpm` monorepo with strict TypeScript contracts shared across frontend and backend:
+GATHR is a full-stack Event Ticket Booking Platform structured as a `pnpm` monorepo with strict TypeScript contracts shared across frontend and backend:
 
-- `packages/shared` (`@nocturne/shared`): Canonical Zod schemas, DTO interfaces, constants, and API error codes.
-- `apps/api` (`@nocturne/api`): Layered Express + Prisma + PostgreSQL REST API with OpenAPI 3.0 Swagger docs.
-- `apps/web` (`@nocturne/web`): React 19 + Vite + Tailwind CSS + Radix UI + TanStack React Query + Zustand client application.
+- `packages/shared` (`@gathr/shared`): Canonical Zod schemas, DTO interfaces, constants, and API error codes.
+- `apps/api` (`@gathr/api`): Layered Express + Prisma + PostgreSQL REST API with OpenAPI 3.0 Swagger docs.
+- `apps/web` (`@gathr/web`): React 19 + Vite + Tailwind CSS + Radix UI + TanStack React Query + Zustand client application.
 
 ```
 [ Browser / React 19 SPA ]

@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { PaginationMeta } from "@nocturne/shared";
+import type { PaginationMeta } from "@gathr/shared";
 import { Button } from "./Button";
 
 interface PaginationProps {

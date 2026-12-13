@@ -1,5 +1,5 @@
 import { Prisma, type Booking, type Event } from "@prisma/client";
-import type { ListBookingsQuery } from "@nocturne/shared";
+import type { ListBookingsQuery } from "@gathr/shared";
 import { prisma } from "../config/prisma.js";
 
 export type BookingWithEvent = Booking & { event: Event };

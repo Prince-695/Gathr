@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import type { LoginInput, RegisterInput } from "@nocturne/shared";
+import type { LoginInput, RegisterInput } from "@gathr/shared";
 import { getErrorMessage } from "@/services/apiClient";
 import { authService } from "@/services/authService";
 import { useAuthStore } from "@/stores/authStore";
@@ -40,7 +40,7 @@ export function useRegisterMutation() {
     onSuccess: (data) => {
       setSession(data.user, data.accessToken);
       queryClient.clear();
-      toast.success(`Welcome to NOCTURNE, ${data.user.name}`);
+      toast.success(`Welcome to GATHR, ${data.user.name}`);
     },
     onError: (err) => {
       toast.error(getErrorMessage(err));

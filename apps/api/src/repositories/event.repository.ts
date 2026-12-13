@@ -1,5 +1,5 @@
 import { Prisma, type Event, type EventCategory } from "@prisma/client";
-import type { ListEventsQuery, SearchEventsQuery } from "@nocturne/shared";
+import type { ListEventsQuery, SearchEventsQuery } from "@gathr/shared";
 import { prisma } from "../config/prisma.js";
 
 export interface CreateEventRecordInput {

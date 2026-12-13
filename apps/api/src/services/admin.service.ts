@@ -5,8 +5,8 @@ import type {
   EventCategory,
   ListBookingsQuery,
   PaginationMeta,
-} from "@nocturne/shared";
-import { EVENT_CATEGORIES } from "@nocturne/shared";
+} from "@gathr/shared";
+import { EVENT_CATEGORIES } from "@gathr/shared";
 import { prisma } from "../config/prisma.js";
 import { BookingRepository } from "../repositories/booking.repository.js";
 import { buildPaginationMeta } from "../utils/response.js";

@@ -42,7 +42,7 @@ export function EventPoster({
       ) : (
         <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#121722] via-[#191F2B] to-[#08090D] p-4 text-center">
           <span className="font-display text-xs uppercase tracking-[0.2em] text-[#697181]">
-            NOCTURNE
+            GATHR
           </span>
         </div>
       )}

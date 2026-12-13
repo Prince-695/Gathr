@@ -1,1 +1,1 @@
-CREATE DATABASE nocturne_test;
+CREATE DATABASE gathr_test;

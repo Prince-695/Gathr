@@ -23,7 +23,7 @@ interface SeedEvent {
 
 const CURATED_EVENTS: SeedEvent[] = [
   {
-    eventCode: "NOC-BERLIN-2701",
+    eventCode: "GTR-BERLIN-2701",
     name: "Klangwerk: Sub-Bass & Strings",
     description:
       "An intimate spatial-audio convergence pairing a 24-piece contemporary string ensemble with analog modular synthesis inside Berlin's cavernous former power station.",
@@ -37,7 +37,7 @@ const CURATED_EVENTS: SeedEvent[] = [
       "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1400&q=85",
   },
   {
-    eventCode: "NOC-LONDON-2702",
+    eventCode: "GTR-LONDON-2702",
     name: "Design Systems After Dark",
     description:
       "A single-track evening symposium for principal designers and front-end architects exploring typographic precision, dark-mode telemetry, and motion engineering.",
@@ -51,7 +51,7 @@ const CURATED_EVENTS: SeedEvent[] = [
       "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1400&q=85",
   },
   {
-    eventCode: "NOC-PARIS-2703",
+    eventCode: "GTR-PARIS-2703",
     name: "The Glass Menagerie — Midnight Staging",
     description:
       "A stark, architectural reimagining of the modern classic staged in-the-round with live cello accompaniment and minimalist sculptural lighting.",
@@ -65,8 +65,8 @@ const CURATED_EVENTS: SeedEvent[] = [
       "https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=1400&q=85",
   },
   {
-    eventCode: "NOC-TOKYO-2704",
-    name: "Nocturne Grand Prix — Floodlit Finals",
+    eventCode: "GTR-TOKYO-2704",
+    name: "Gathr Grand Prix — Floodlit Finals",
     description:
       "High-velocity night track cycling and endurance sprints under stadium floodlights, featuring international podium contenders and trackside hospitality.",
     venue: "Ariake Velodrome, Tokyo",
@@ -79,7 +79,7 @@ const CURATED_EVENTS: SeedEvent[] = [
       "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1400&q=85",
   },
   {
-    eventCode: "NOC-NYC-2705",
+    eventCode: "GTR-NYC-2705",
     name: "Monolith: Brutalist Light Installation",
     description:
       "A nocturnal walkthrough of synchronized laser monoliths, atmospheric haze, and generative acoustic architecture in an industrial Brooklyn warehouse.",
@@ -93,7 +93,7 @@ const CURATED_EVENTS: SeedEvent[] = [
       "https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=1400&q=85",
   },
   {
-    eventCode: "NOC-ZURICH-2706",
+    eventCode: "GTR-ZURICH-2706",
     name: "Analog Synth & Sound Design Lab",
     description:
       "Hands-on late-evening masterclass covering patch-bay routing, tape delay feedback loops, and live mastering with boutique hardware engineers.",
@@ -107,7 +107,7 @@ const CURATED_EVENTS: SeedEvent[] = [
       "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1400&q=85",
   },
   {
-    eventCode: "NOC-SOLO-2707",
+    eventCode: "GTR-SOLO-2707",
     name: "Velvet Frequencies: Solo Piano & Tape",
     description:
       "An intimate acoustic recital blending prepared grand piano textures with magnetic tape loops under candlelight and directional spots.",
@@ -121,7 +121,7 @@ const CURATED_EVENTS: SeedEvent[] = [
       "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&w=1400&q=85",
   },
   {
-    eventCode: "NOC-ENG-2708",
+    eventCode: "GTR-ENG-2708",
     name: "Distributed Systems Summit 2027",
     description:
       "Deep-dive engineering summit on consensus protocols, transactional databases, and resilient infrastructure at global scale.",
@@ -139,7 +139,7 @@ const CURATED_EVENTS: SeedEvent[] = [
 async function main() {
   const adminEmail = process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase();
   const adminPassword = process.env.SEED_ADMIN_PASSWORD;
-  const adminName = process.env.SEED_ADMIN_NAME?.trim() || "Nocturne Curator";
+  const adminName = process.env.SEED_ADMIN_NAME?.trim() || "Gathr Curator";
 
   if (!adminEmail || !adminPassword) {
     throw new Error(
@@ -194,7 +194,7 @@ async function main() {
     });
   }
 
-  console.log(`Seeded admin (${adminEmail}) and ${CURATED_EVENTS.length} curated Nocturne events.`);
+  console.log(`Seeded admin (${adminEmail}) and ${CURATED_EVENTS.length} curated Gathr events.`);
 }
 
 main()

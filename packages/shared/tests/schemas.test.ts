@@ -9,8 +9,8 @@ import {
 describe("Shared Zod schemas", () => {
   it("validates event creation and normalizes category/eventCode", () => {
     const parsed = createEventSchema.parse({
-      eventCode: "noc-berlin-01",
-      name: "Nocturne Symphony",
+      eventCode: "gtr-berlin-01",
+      name: "Gathr Symphony",
       description: "An extraordinary evening of electronic and orchestral music.",
       venue: "Kraftwerk Berlin",
       category: "concert",
@@ -20,7 +20,7 @@ describe("Shared Zod schemas", () => {
       imageUrl: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819",
     });
 
-    expect(parsed.eventCode).toBe("NOC-BERLIN-01");
+    expect(parsed.eventCode).toBe("GTR-BERLIN-01");
     expect(parsed.category).toBe("Concert");
   });
 

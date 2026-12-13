@@ -6,7 +6,7 @@ export function hashToken(token: string): string {
 
 export function generateBookingReference(): string {
   const randomPart = crypto.randomBytes(4).toString("hex").toUpperCase();
-  return `NOC-${randomPart}`;
+  return `GTR-${randomPart}`;
 }
 
 export function parseDurationToMs(duration: string): number {

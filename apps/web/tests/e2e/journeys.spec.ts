@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const SCREENSHOTS_DIR = path.resolve(currentDir, "../../../../screenshots");
 
-test.describe("NOCTURNE Full-Stack E2E Journeys", () => {
+test.describe("GATHR Full-Stack E2E Journeys", () => {
   test("User journey: register, discover, search, book tickets, cancel, and verify seat restoration", async ({
     page,
   }) => {
@@ -23,7 +23,7 @@ test.describe("NOCTURNE Full-Stack E2E Journeys", () => {
     // Register a new user
     await page.getByRole("link", { name: "Create Account" }).click();
     await page.getByLabel("Full Name").fill("Playwright Attendee");
-    await page.getByLabel("Email Address").fill("attendee.e2e@nocturne.events");
+    await page.getByLabel("Email Address").fill("attendee.e2e@gathr.events");
     await page.getByLabel("Password", { exact: true }).fill("StrongPass123");
     await page.getByRole("button", { name: "Create Account" }).click();
 
@@ -85,8 +85,8 @@ test.describe("NOCTURNE Full-Stack E2E Journeys", () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/login");
 
-    const adminEmail = process.env.SEED_ADMIN_EMAIL ?? "admin@nocturne.events";
-    const adminPassword = process.env.SEED_ADMIN_PASSWORD ?? "ChangeMe!Nocturne2026";
+    const adminEmail = process.env.SEED_ADMIN_EMAIL ?? "admin@gathr.events";
+    const adminPassword = process.env.SEED_ADMIN_PASSWORD ?? "ChangeMe!Gathr2026";
 
     await page.getByLabel("Email Address").fill(adminEmail);
     await page.getByLabel("Password", { exact: true }).fill(adminPassword);
@@ -97,9 +97,9 @@ test.describe("NOCTURNE Full-Stack E2E Journeys", () => {
 
     // Create event
     await page.getByRole("button", { name: "Create Event" }).click();
-    await page.getByLabel("Event Code").fill("NOC-E2E-99");
-    await page.getByLabel("Event Name").fill("E2E Nocturne Gala");
-    await page.getByLabel("Venue").fill("Nocturne Hall, Berlin");
+    await page.getByLabel("Event Code").fill("GTR-E2E-99");
+    await page.getByLabel("Event Name").fill("E2E Gathr Gala");
+    await page.getByLabel("Venue").fill("Gathr Hall, Berlin");
     await page.getByLabel("Ticket Price (USD)").fill("120");
     await page.getByLabel("Total Capacity").fill("100");
     await page
@@ -107,31 +107,31 @@ test.describe("NOCTURNE Full-Stack E2E Journeys", () => {
       .fill("End-to-end verified showcase event created from Admin Studio.");
     await page.getByRole("button", { name: "Publish Event" }).click();
 
-    await expect(page.getByRole("link", { name: "E2E Nocturne Gala", exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "E2E Gathr Gala", exact: true })).toBeVisible();
     await page.screenshot({
       path: path.join(SCREENSHOTS_DIR, "05-admin-dashboard.png"),
       fullPage: false,
     });
 
     // Edit event
-    await page.getByRole("button", { name: "Edit E2E Nocturne Gala" }).click();
-    await page.getByLabel("Event Name").fill("E2E Nocturne Gala Updated");
+    await page.getByRole("button", { name: "Edit E2E Gathr Gala" }).click();
+    await page.getByLabel("Event Name").fill("E2E Gathr Gala Updated");
     await page.getByRole("button", { name: "Save Changes" }).click();
     await expect(
-      page.getByRole("link", { name: "E2E Nocturne Gala Updated", exact: true }),
+      page.getByRole("link", { name: "E2E Gathr Gala Updated", exact: true }),
     ).toBeVisible();
 
     // Add 25 seats -> 125 / 125
-    await page.getByRole("button", { name: "Add seats to E2E Nocturne Gala Updated" }).click();
+    await page.getByRole("button", { name: "Add seats to E2E Gathr Gala Updated" }).click();
     await page.getByLabel("Seats to Add").fill("25");
     await page.getByRole("button", { name: "Add Seats" }).click();
     await expect(page.getByText("125 / 125")).toBeVisible();
 
     // Delete eligible event
-    await page.getByRole("button", { name: "Delete E2E Nocturne Gala Updated" }).click();
+    await page.getByRole("button", { name: "Delete E2E Gathr Gala Updated" }).click();
     await page.getByRole("button", { name: "Delete Event" }).click();
     await expect(
-      page.getByRole("link", { name: "E2E Nocturne Gala Updated", exact: true }),
+      page.getByRole("link", { name: "E2E Gathr Gala Updated", exact: true }),
     ).not.toBeVisible();
 
     // Capture mobile responsive screenshot on Events page

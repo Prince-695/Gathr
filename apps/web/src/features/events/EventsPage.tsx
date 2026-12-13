@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
-import type { EventCategory } from "@nocturne/shared";
+import type { EventCategory } from "@gathr/shared";
 import {
   EmptyState,
   ErrorState,

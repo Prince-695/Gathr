@@ -3,10 +3,10 @@ import type { JsonObject } from "swagger-ui-express";
 export const openApiSpec: JsonObject = {
   openapi: "3.0.3",
   info: {
-    title: "NOCTURNE Event Ticket Booking API",
+    title: "GATHR Event Ticket Booking API",
     version: "1.0.0",
     description:
-      "Production REST API for NOCTURNE — event discovery, transactional ticket booking, cancellation with atomic seat restoration, and administrative inventory management.",
+      "Production REST API for GATHR — event discovery, transactional ticket booking, cancellation with atomic seat restoration, and administrative inventory management.",
   },
   servers: [{ url: "/api", description: "API Base Path" }],
   tags: [
@@ -46,7 +46,7 @@ export const openApiSpec: JsonObject = {
                 required: ["name", "email", "password"],
                 properties: {
                   name: { type: "string", example: "Elena Vance" },
-                  email: { type: "string", format: "email", example: "elena@nocturne.events" },
+                  email: { type: "string", format: "email", example: "elena@gathr.events" },
                   password: { type: "string", example: "StrongPass123" },
                 },
               },

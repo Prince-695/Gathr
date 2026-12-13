@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import type { CreateBookingInput, ListBookingsQuery } from "@nocturne/shared";
+import type { CreateBookingInput, ListBookingsQuery } from "@gathr/shared";
 import { UnauthorizedError } from "../errors/AppError.js";
 import { BookingService } from "../services/booking.service.js";
 import { sendSuccess } from "../utils/response.js";

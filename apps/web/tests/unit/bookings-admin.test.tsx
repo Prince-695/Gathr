@@ -15,7 +15,7 @@ describe("My Bookings & Admin RBAC", () => {
       user: {
         id: "11111111-1111-4111-8111-111111111111",
         name: "Elena Vance",
-        email: "elena@nocturne.events",
+        email: "elena@gathr.events",
         role: "USER",
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
@@ -31,7 +31,7 @@ describe("My Bookings & Admin RBAC", () => {
       ["/bookings"],
     );
 
-    expect(await screen.findByText("NOC-TEST8899")).toBeInTheDocument();
+    expect(await screen.findByText("GTR-TEST8899")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /cancel booking/i }));
     expect(await screen.findByText(/cancel this reservation\?/i)).toBeInTheDocument();
@@ -48,7 +48,7 @@ describe("My Bookings & Admin RBAC", () => {
       user: {
         id: "u1",
         name: "Regular User",
-        email: "user@nocturne.events",
+        email: "user@gathr.events",
         role: "USER",
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
@@ -73,8 +73,8 @@ describe("My Bookings & Admin RBAC", () => {
     useAuthStore.setState({
       user: {
         id: "a1",
-        name: "Nocturne Admin",
-        email: "admin@nocturne.events",
+        name: "Gathr Admin",
+        email: "admin@gathr.events",
         role: "ADMIN",
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),

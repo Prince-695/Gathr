@@ -1,5 +1,5 @@
 import type { Response } from "express";
-import type { ApiSuccessResponse, PaginationMeta } from "@nocturne/shared";
+import type { ApiSuccessResponse, PaginationMeta } from "@gathr/shared";
 
 export function sendSuccess<T, M = Record<string, unknown> | PaginationMeta | undefined>(
   res: Response,

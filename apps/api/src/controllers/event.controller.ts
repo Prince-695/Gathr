@@ -5,7 +5,7 @@ import type {
   ListEventsQuery,
   SearchEventsQuery,
   UpdateEventInput,
-} from "@nocturne/shared";
+} from "@gathr/shared";
 import { EventService } from "../services/event.service.js";
 import { sendSuccess } from "../utils/response.js";
 

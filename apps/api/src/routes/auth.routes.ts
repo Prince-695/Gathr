@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { loginSchema, registerSchema } from "@nocturne/shared";
+import { loginSchema, registerSchema } from "@gathr/shared";
 import { AuthController } from "../controllers/auth.controller.js";
 import { authenticate } from "../middleware/auth.js";
 import { authRateLimiter } from "../middleware/rateLimiter.js";

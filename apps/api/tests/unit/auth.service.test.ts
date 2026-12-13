@@ -39,7 +39,7 @@ describe("AuthService (unit)", () => {
 
     const result = await authService.register({
       name: "Ada Lovelace",
-      email: "ada@nocturne.events",
+      email: "ada@gathr.events",
       password: "Password123",
     });
 
@@ -50,7 +50,7 @@ describe("AuthService (unit)", () => {
     expect(await bcrypt.compare("Password123", createCall.passwordHash)).toBe(true);
 
     expect(result.user).not.toHaveProperty("passwordHash");
-    expect(result.user.email).toBe("ada@nocturne.events");
+    expect(result.user.email).toBe("ada@gathr.events");
     expect(result.accessToken).toBeTruthy();
     expect(result.refreshToken).toBeTruthy();
   });
@@ -58,13 +58,13 @@ describe("AuthService (unit)", () => {
   it("throws ConflictError when registering a duplicate email", async () => {
     userRepo.findByEmail.mockResolvedValue({
       id: "11111111-1111-4111-8111-111111111111",
-      email: "ada@nocturne.events",
+      email: "ada@gathr.events",
     });
 
     await expect(
       authService.register({
         name: "Ada",
-        email: "ada@nocturne.events",
+        email: "ada@gathr.events",
         password: "Password123",
       }),
     ).rejects.toThrow(ConflictError);
@@ -75,7 +75,7 @@ describe("AuthService (unit)", () => {
     userRepo.findByEmail.mockResolvedValue({
       id: "11111111-1111-4111-8111-111111111111",
       name: "Ada Lovelace",
-      email: "ada@nocturne.events",
+      email: "ada@gathr.events",
       passwordHash,
       role: "USER",
       createdAt: new Date(),
@@ -84,7 +84,7 @@ describe("AuthService (unit)", () => {
     refreshTokenRepo.create.mockResolvedValue({ id: "rt-1" });
 
     const result = await authService.login({
-      email: "ada@nocturne.events",
+      email: "ada@gathr.events",
       password: "Password123",
     });
 
@@ -101,7 +101,7 @@ describe("AuthService (unit)", () => {
     userRepo.findByEmail.mockResolvedValue({
       id: "11111111-1111-4111-8111-111111111111",
       name: "Ada",
-      email: "ada@nocturne.events",
+      email: "ada@gathr.events",
       passwordHash,
       role: "USER",
       createdAt: new Date(),
@@ -110,7 +110,7 @@ describe("AuthService (unit)", () => {
 
     await expect(
       authService.login({
-        email: "ada@nocturne.events",
+        email: "ada@gathr.events",
         password: "WrongPassword1",
       }),
     ).rejects.toThrow(UnauthorizedError);
@@ -134,7 +134,7 @@ describe("AuthService (unit)", () => {
       user: {
         id: "11111111-1111-4111-8111-111111111111",
         name: "Ada",
-        email: "ada@nocturne.events",
+        email: "ada@gathr.events",
         passwordHash: "secret",
         role: "USER",
         createdAt: new Date(),

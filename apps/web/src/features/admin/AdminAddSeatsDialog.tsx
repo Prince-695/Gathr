@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { EventDto } from "@nocturne/shared";
+import type { EventDto } from "@gathr/shared";
 import {
   Button,
   Dialog,

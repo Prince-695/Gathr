@@ -6,7 +6,7 @@ import {
   listEventsQuerySchema,
   searchEventsQuerySchema,
   updateEventSchema,
-} from "@nocturne/shared";
+} from "@gathr/shared";
 import { BookingController } from "../controllers/booking.controller.js";
 import { EventController } from "../controllers/event.controller.js";
 import { authenticate, requireRole } from "../middleware/auth.js";
