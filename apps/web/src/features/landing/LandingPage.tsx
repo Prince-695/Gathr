@@ -114,8 +114,8 @@ export function LandingPage() {
                 className="group block overflow-hidden rounded-2xl border border-white/[0.12] bg-[#121722] p-4 shadow-[0_24px_64px_-16px_rgba(0,0,0,0.85)] transition-colors hover:border-[#C6F36A]/45"
               >
                 <div className="relative">
-                  <EventPoster src={featuredEvent.imageUrl} alt={featuredEvent.name} />
-                  <div className="absolute left-3 top-3 flex items-center gap-2">
+                  <EventPoster src={featuredEvent.imageUrl} alt={featuredEvent.name} eager />
+                  <div className="absolute left-3 top-3 flex items-center gap-2 rounded-full bg-[#08090D]/70 p-1 backdrop-blur-md">
                     <Badge variant="lime">
                       <Flame className="h-3 w-3" />
                       Featured

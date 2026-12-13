@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Typecheck, Lint, Unit & Integration Tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: nocturne
+          POSTGRES_PASSWORD: nocturne_dev_pass
+          POSTGRES_DB: nocturne_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://nocturne:nocturne_dev_pass@localhost:5432/nocturne_test?schema=public
+      TEST_DATABASE_URL: postgresql://nocturne:nocturne_dev_pass@localhost:5432/nocturne_test?schema=public
+      JWT_ACCESS_SECRET: ci-test-access-secret-key-minimum-32-chars
+      JWT_REFRESH_SECRET: ci-test-refresh-secret-key-minimum-32-chars
+      SEED_ADMIN_NAME: Nocturne Curator
+      SEED_ADMIN_EMAIL: admin@nocturne.events
+      SEED_ADMIN_PASSWORD: ChangeMe!Nocturne2026
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client & migrate test DB
+        run: |
+          pnpm --filter @nocturne/api db:generate
+          pnpm --filter @nocturne/api exec prisma migrate deploy
+
+      - name: Typecheck & Lint
+        run: |
+          pnpm typecheck
+          pnpm lint
+
+      - name: Run Shared, API & Web tests
+        run: pnpm test
+
+      - name: Build packages
+        run: pnpm build

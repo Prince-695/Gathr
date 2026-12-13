@@ -91,8 +91,8 @@ export function EventDetailPage() {
 
       <div className="mt-6 overflow-hidden rounded-2xl border border-white/[0.1] bg-[#121722] p-3">
         <div className="relative">
-          <EventPoster src={event.imageUrl} alt={event.name} aspect="hero" />
-          <div className="absolute left-5 top-5 flex flex-wrap items-center gap-2">
+          <EventPoster src={event.imageUrl} alt={event.name} aspect="hero" eager />
+          <div className="absolute left-5 top-5 flex flex-wrap items-center gap-2 rounded-full bg-[#08090D]/75 p-1.5 backdrop-blur-md">
             <Badge variant="lime">{event.category}</Badge>
             <Badge variant="neutral">{event.eventCode}</Badge>
             {isSoldOut && <Badge variant="danger">Sold Out</Badge>}

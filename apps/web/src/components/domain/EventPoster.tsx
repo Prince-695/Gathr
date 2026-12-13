@@ -5,11 +5,13 @@ export function EventPoster({
   src,
   alt,
   aspect = "card",
+  eager = false,
   className,
 }: {
   src: string;
   alt: string;
   aspect?: "card" | "hero" | "thumb";
+  eager?: boolean;
   className?: string;
 }) {
   const [failed, setFailed] = useState(false);
@@ -33,7 +35,7 @@ export function EventPoster({
         <img
           src={src}
           alt={alt}
-          loading="lazy"
+          loading={eager ? "eager" : "lazy"}
           onError={() => setFailed(true)}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />

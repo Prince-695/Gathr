@@ -330,6 +330,7 @@ export function AdminDashboardPage() {
                       tickFormatter={(v) => `$${v}`}
                     />
                     <RechartsTooltip
+                      cursor={{ fill: "rgba(198, 243, 106, 0.06)" }}
                       contentStyle={{
                         backgroundColor: "#0D1017",
                         borderColor: "rgba(255,255,255,0.12)",
