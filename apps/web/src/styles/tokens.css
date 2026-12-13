@@ -1,0 +1,76 @@
+:root {
+  /* Palette - Core Surfaces */
+  --bg-ink: #08090d;
+  --bg-elevated: #0d1017;
+  --surface: #121722;
+  --surface-elevated: #191f2b;
+  --surface-hover: #1e2534;
+
+  /* Typography Colors */
+  --text-primary: #f5f3ee;
+  --text-secondary: #a1a7b4;
+  --text-muted: #697181;
+  --text-inverse: #08090d;
+
+  /* Brand Accents */
+  --accent-lime: #c6f36a;
+  --accent-lime-alt: #a6e85b;
+  --accent-lime-soft: rgba(198, 243, 106, 0.12);
+  --accent-lime-border: rgba(198, 243, 106, 0.34);
+
+  /* Semantic Status */
+  --status-success: #38c98b;
+  --status-warning: #f5b94c;
+  --status-danger: #f16d76;
+  --status-info: #79afff;
+
+  /* Borders & Hairlines */
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  /* Typography Families */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: "Instrument Serif", Georgia, serif;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.75rem;
+  --text-5xl: 3.75rem;
+
+  /* Spacing & Layout */
+  --container-max: 1280px;
+  --nav-height: 72px;
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-card: 0 12px 36px -14px rgba(0, 0, 0, 0.65);
+  --shadow-glow: 0 0 32px -10px rgba(198, 243, 106, 0.35);
+  --shadow-modal: 0 24px 64px -16px rgba(0, 0, 0, 0.85);
+
+  /* Z-index Scale */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-header: 40;
+  --z-overlay: 50;
+  --z-modal: 60;
+  --z-toast: 80;
+
+  /* Transitions */
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 380ms;
+}
